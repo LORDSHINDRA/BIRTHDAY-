@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Bestie 🎂</title>
+<style>
+body{background:#fff0f5;text-align:center;font-family:Arial;margin:0;padding:0}
+.hero{background:linear-gradient(#ff9a9e,#fad0c4);padding:30px 15px}
+.hero h1{color:white;font-size:32px;text-shadow:2px 2px #ff5e78;margin:10px 0}
+.hero p{color:white;font-weight:bold}
+#cake{font-size:90px}
+button{background:#ff5e78;color:white;border:none;padding:13px 22px;border-radius:30px;font-size:16px;margin:6px;cursor:pointer}
+button:active{transform:scale(0.95)}
+.big{background:white;color:#ff5e78;font-size:19px;font-weight:bold;padding:16px 28px;border:3px solid #ff5e78}
+.card{background:white;margin:15px;padding:20px;border-radius:20px;box-shadow:0 3px 15px rgba(0,0,0,0.1);max-width:500px;margin-left:auto;margin-right:auto}
+.card h3{color:#ff5e78}
+.photos img{width:110px;height:110px;object-fit:cover;border-radius:12px;border:3px solid #ffb6c1;margin:5px}
+.reason{background:#ffe4ec;padding:10px;border-radius:10px;margin:8px 0;text-align:left}
+#surpriseBox{display:none;background:#fff3cd;padding:15px;border-radius:12px;margin-top:15px;font-weight:bold}
+input{padding:12px;width:85%;border-radius:20px;border:2px solid #ffb6c1;text-align:center;margin-top:10px}
+</style>
+</head>
+<body>
+
+<!-- 1. TOP PART -->
+<div class="hero">
+  <div id="cake">🎂</div>
+  <p id="cakeMsg"></p>
+  <h1>Happy Birthday<br>MAALIKK!</h1>
+  <p>To the most annoying, cutest & best bestie ever 💖</p>
+  <br>
+  <button class="big" onclick="sabEkSaath()">🎉 ya saare buttons ek sath daba de jo hoga dekha jayega🎉</button>
+  <br>
+  <button onclick="celebrate()">🎉 Celebrate</button>
+  <button onclick="cutCake()">🍰 Cut Cake</button>
+  <button onclick="showSurprise()">💌 Surprise</button>
+  <button onclick="playSong()">🎵 Song</button>
+
+  <div id="surpriseBox">HEYYY HELLOWW... U KNOW WHTT... bhaii tu literally mera comfort zone haii bina tere pura dinn lowkeyy boriingg ho jaata hai, 
+tu merii topp priority rahegi, chahe kitni vii backchodi ho jayee, bss thoda sa class me mujhee chaapna bnd krde😭😭, btw Happy birthday once againn🌷💖</div>
+  <p id="msg" style="color:white;font-weight:bold"></p>
+</div>
+
+<!-- 2. LETTER -->
+<div class="card">
+  <h3>Dear Malikk 💌</h3>
+  <p>!  badhaai ho malikk!! app ek saal aur apni maut ke nazdikk aagyi haiin,lekin akall abhi bhi nhi aayii hogi hainaa. app to bde sahab ho aapko kaha kuch bol skta hu. lekinn broo ye mtt bhullna ki tu hmesha akeli haij maii hamesha tere sath hu,aur i think yahi teri sbse bdi achivement hai😸😜</p>
+  <p><b>- From Your Bestie</b></p>
+</div>
+
+<!-- 3. REASONS -->
+<div class="card">
+  <h3>3 Reasons Tu Best Hai ✨</h3>
+  <div class="reason">1. Tu bina bole sab samajh jaati hai</div>
+  <div class="reason">2. Tere saath bore hona impossible hai</div>
+  <div class="reason">3. Tu meri har bakwas jhel leti hai</div>
+</div>
+
+<!-- 4. WISH -->
+<div class="card">
+  <h3>Make A Wish 🌟</h3>
+  <p>Aankhe band kar, ek wish maang le...</p>
+  <input id="wishInput" type="text" placeholder="Apni wish yaha likh...">
+  <br><br>
+  <button onclick="makeWish()">✨ Lock My Wish</button>
+  <p id="wishText" style="color:#ff5e78;font-weight:bold"></p>
+</div>
+
+<p style="padding:20px;color:#888">Made with love, only for you 💖</p>
+
+<script>
+function confetti(){
+  for(let i=0;i<50;i++){
+    let d=document.createElement('div');
+    d.innerHTML=['🎉','💖','✨','🎈','🎂'][i%5];
+    d.style.position='fixed';
+    d.style.left=Math.random()*100+'vw';
+    d.style.top='-20px';
+    d.style.fontSize='26px';
+    document.body.appendChild(d);
+    let pos=-20;
+    let s=3+Math.random()*4;
+    let t=setInterval(()=>{
+      pos+=s; d.style.top=pos+'px';
+      if(pos>600){clearInterval(t); d.remove();}
+    },20);
+  }
+}
+function celebrate(){
+  document.getElementById('msg').innerHTML='HAPPY BIRTHDAY BESTIE! 🎉🎉🎉';
+  confetti();
+}
+function cutCake(){
+  document.getElementById('cake').innerHTML='🍰';
+  document.getElementById('cakeMsg').innerHTML='Yayyy! Cake cut ho gaya! 🎂';
+  confetti();
+}
+function showSurprise(){
+  let b=document.getElementById('surpriseBox');
+  if(b.style.display=='block'){b.style.display='none';}
+  else{b.style.display='block'; confetti();}
+}
+function makeWish(){
+  let w=document.getElementById('wishInput').value;
+  if(w==''){document.getElementById('wishText').innerHTML='Pehle wish toh likh! 😅';}
+  else{document.getElementById('wishText').innerHTML="Teri wish '"+w+"' lock ho gayi! ✨ Pakka poori hogi!"; confetti();}
+}
+function playSong(){
+  // Simple beep song - bina file ke bajega
+  try{
+    let a=new (window.AudioContext||window.webkitAudioContext)();
+    let notes=[523,523,587,659,659,587,659,784];
+    let t=a.currentTime;
+    notes.forEach((f,i)=>{
+      let o=a.createOscillator(); let g=a.createGain();
+      o.connect(g); g.connect(a.destination);
+      o.frequency.value=f; o.type='sine';
+      g.gain.setValueAtTime(0.2,t+i*0.3);
+      g.gain.exponentialRampToValueAtTime(0.001,t+i*0.3+0.25);
+      o.start(t+i*0.3); o.stop(t+i*0.3+0.3);
+    });
+  }catch(e){ alert('Song yaha nahi baja, baaki sab chalega! 🎵'); }
+}
+function sabEkSaath(){
+  celebrate();
+  cutCake();
+  document.getElementById('surpriseBox').style.display='block';
+  document.getElementById('wishText').innerHTML='✨ Teri saari wishes lock ho gayi! Sab poori hongi! ✨';
+  playSong();
+  setTimeout(confetti,500);
+}
+</script>
+</body>
+</html>
